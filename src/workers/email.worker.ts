@@ -13,11 +13,3 @@ export const emailWorker = new Worker(
     connection: redisConnection,
   },
 );
-
-emailWorker.on("completed", (job) => {
-  console.log("Email job completed:", job.data);
-});
-
-emailWorker.on("failed", (_job, error) => {
-  console.log("Email job failed:", error);
-});
