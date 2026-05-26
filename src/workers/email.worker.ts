@@ -1,5 +1,5 @@
 import { Worker } from "bullmq";
-import { redisConnection } from "./config/redis";
+import { redisConnection } from "../config/redis";
 
 export const emailWorker = new Worker(
   "email",
@@ -18,6 +18,6 @@ emailWorker.on("completed", (job) => {
   console.log("Email job completed:", job.data);
 });
 
-emailWorker.on("failed", (job, error) => {
+emailWorker.on("failed", (_job, error) => {
   console.log("Email job failed:", error);
 });
